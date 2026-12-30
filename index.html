@@ -1,89 +1,113 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akademik Cloud - UST</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akademik Cloud | Student Information System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6fb;color:#26344a}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#142c50;color:white;padding:28px 18px}
-.brand{font-size:21px;font-weight:bold;margin-bottom:38px}
-.brand span{color:#62a8ff}
-.menu{display:block;width:100%;padding:14px;margin:7px 0;border:0;border-radius:8px;text-align:left;color:#d9e5f5;background:transparent;cursor:pointer;font-size:14px}
-.menu.active,.menu:hover{background:#28568e;color:white}
-main{flex:1;padding:32px;min-width:0}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
-header h1{font-size:25px}
-.profile{background:white;padding:12px 18px;border-radius:10px}
-.welcome{background:linear-gradient(110deg,#1d477d,#347ed1);color:white;padding:28px;border-radius:14px;margin-bottom:25px}
-.welcome h2{margin-bottom:10px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
-.card{background:white;padding:23px;border-radius:12px;box-shadow:0 3px 14px #182e5010}
-.card p{color:#718096;font-size:14px;margin-bottom:12px}
-.card h2{font-size:27px;color:#245d9d}
-.panel{background:white;padding:24px;border-radius:12px;margin-bottom:20px}
-.panel h2{font-size:19px;margin-bottom:18px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0f5;font-size:14px}
-th{color:#63748b;background:#f7f9fc}
-input{padding:11px;border:1px solid #d8dfeb;border-radius:7px;width:100%;max-width:320px;margin-bottom:18px}
-.page{display:none}
-.page.active{display:block}
-.info{line-height:2;color:#63748b}
-@media(max-width:750px){.layout{display:block}.sidebar{width:100%;padding:15px}.brand{margin-bottom:12px}.cards{grid-template-columns:1fr}main{padding:18px}header{align-items:flex-start;flex-direction:column}.panel{overflow-x:auto}}
-</style>
-</head>
+:root{--navy:#102544;--navy2:#18385f;--blue:#3978e8;--blue2:#5a98ff;--ink:#182b45;--muted:#71819a;--bg:#f3f6fb;--line:#e7edf5;--white:#fff;--green:#159b72;--red:#df5967;--amber:#d99122;--shadow:0 12px 35px rgba(21,48,83,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink);text-align:right}.app{display:flex;min-height:100vh}.sidebar{width:270px;flex:0 0 270px;background:linear-gradient(180deg,#102544,#17365d);color:#fff;padding:26px 17px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;text-align:right}.brand{display:flex;align-items:center;justify-content:flex-end;gap:11px;padding:5px 9px 30px;font-size:18px;font-weight:800;letter-spacing:.3px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#65a7ff,#3271df);display:grid;place-items:center;font-size:18px;box-shadow:0 7px 20px #0003}.brand span{color:#72adff}.nav-label{font-size:10px;letter-spacing:1.5px;color:#91a7c4;padding:18px 12px 8px;font-weight:700}.menu{width:100%;border:0;background:transparent;color:#c8d5e7;padding:13px 14px;border-radius:11px;text-align:right;display:flex;align-items:center;justify-content:flex-start;gap:12px;cursor:pointer;font:600 13px Inter;transition:.2s;margin:3px 0}.menu .ico{width:25px;text-align:center;font-size:17px}.menu{flex-direction:row-reverse}.menu:hover,.menu.active{background:linear-gradient(100deg,#2d5e9a,#3478c7);color:white;box-shadow:0 7px 18px #07182c55}.side-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 8px 0;color:#a9bad0;font-size:11px;line-height:1.9}.main{min-width:0;flex:1;padding:28px 34px 45px;max-width:none}.topbar{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.top-left{display:flex;flex-direction:row-reverse;align-items:center;gap:12px}.page-title{font-size:25px;font-weight:800;margin:0;letter-spacing:-.7px}.subtitle{font-size:12px;color:var(--muted);margin-top:6px}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn,.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:11px 14px;font:600 12px Inter;cursor:pointer;box-shadow:0 3px 10px #19365708}.icon-btn:hover,.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.avatar{width:39px;height:39px;border-radius:13px;background:#e3edff;color:#2867c2;display:grid;place-items:center;font-weight:800}.mobile-toggle{display:none}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.hero{background:linear-gradient(110deg,#163c6a,#347fda 75%,#5b9cf0);border-radius:20px;padding:28px 32px;color:white;position:relative;overflow:hidden;box-shadow:0 15px 30px #225a9c20;margin-bottom:22px}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff30;border-radius:50%;left:-60px;top:-130px;box-shadow:0 0 0 35px #ffffff0d,0 0 0 70px #ffffff09}.hero h2{font-size:23px;margin:0 0 9px}.hero p{font-size:13px;color:#e2efff;margin:0;line-height:1.8}.hero-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;position:relative;z-index:1;gap:15px}.hero-date{font-size:11px;color:#d9eaff}.hero .btn{background:#ffffff;color:#205a9d;border:0}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.stat{background:white;border:1px solid #edf1f7;border-radius:16px;padding:19px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:600}.stat-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:#edf4ff;color:#3978e8}.stat strong{display:block;font-size:27px;margin:13px 0 5px;letter-spacing:-1px}.trend{font-size:10px;color:var(--green)}.cols{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);margin-bottom:19px}.panel{background:white;border:1px solid #edf1f7;border-radius:16px;padding:21px;box-shadow:var(--shadow);margin-bottom:18px;min-width:0}.panel-head{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel h3{font-size:14px;margin:0;font-weight:800}.panel-sub{font-size:10px;color:var(--muted);margin-top:5px}.tag{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#edf5ff;color:#3475ca}.tag.green{background:#e7f7f1;color:#14815f}.tag.amber{background:#fff5e4;color:#b77916}.tag.red{background:#ffedf0;color:#c54b59}.activity{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.activity-icon{width:34px;height:34px;border-radius:11px;background:#eff5ff;display:grid;place-items:center;flex:0 0 auto}.activity b{font-size:11px;display:block;margin-bottom:5px}.activity small{font-size:10px;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{border:1px solid var(--line);background:#fbfcff;border-radius:12px;padding:15px;text-align:right;cursor:pointer;font:600 11px Inter;color:var(--ink)}.quick span{display:block;font-size:19px;margin-bottom:9px}.quick:hover{border-color:#9dbff3;background:#f2f7ff}.toolbar{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.tools{display:flex;flex-direction:row-reverse;align-items:center;gap:9px;flex-wrap:wrap}.field,select,textarea{font:500 12px Inter;border:1px solid #dce4ef;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;text-align:right}.field:focus,select:focus,textarea:focus{border-color:#6b9de9;box-shadow:0 0 0 3px #3978e818}.search{width:260px}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.danger{color:var(--red)}.btn.small{padding:8px 10px;font-size:10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:670px}th,td{padding:14px 15px;border-bottom:1px solid var(--line);font-size:11px;text-align:right;white-space:nowrap}th{background:#f7f9fc;color:#657790;font-size:10px;font-weight:700}tbody tr:hover{background:#fafcff}tbody tr:last-child td{border-bottom:0}.person{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:9px}.mini-avatar{width:30px;height:30px;border-radius:10px;background:#eaf1ff;color:#3978d8;display:grid;place-items:center;font-size:10px;font-weight:800}.actions{display:flex;flex-direction:row-reverse;gap:6px;justify-content:flex-start}.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-group label{display:block;font-size:10px;font-weight:700;color:#657790;margin-bottom:7px}.form-group .field,.form-group select,.form-group textarea{width:100%}.form-group.full{grid-column:1/-1}.form-actions{display:flex;justify-content:flex-start;gap:9px;margin-top:17px}.notice{padding:13px 15px;border-radius:11px;background:#f0f6ff;color:#3c6da8;font-size:11px;line-height:1.8;margin-bottom:15px}.info-grid{grid-template-columns:repeat(3,1fr)}.info-tile{border:1px solid var(--line);border-radius:13px;padding:17px}.info-tile b{display:block;font-size:12px;margin:8px 0}.info-tile p{font-size:10px;color:var(--muted);line-height:1.8;margin:0}.calendar-list{display:grid;gap:10px}.event{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:15px;padding:13px;border:1px solid var(--line);border-radius:12px}.event-date{background:#eef4ff;color:#316fc7;border-radius:10px;padding:9px 12px;text-align:center;min-width:55px;font-size:10px;font-weight:800}.event b{font-size:11px}.event small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.modal-backdrop{display:none;position:fixed;inset:0;background:#0b1d35a8;z-index:10;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:18px;width:min(620px,100%);padding:24px;max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h3{margin:0;font-size:16px}.toast{position:fixed;bottom:25px;left:25px;background:#17385f;color:white;padding:13px 18px;border-radius:11px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;z-index:20}.toast.show{opacity:1;transform:none}.footer{text-align:right;color:#93a0b2;font-size:10px;padding:15px 4px}.bar-placeholder{height:9px;background:#edf1f7;border-radius:10px;overflow:hidden;margin-top:10px}.bar-placeholder span{display:block;height:100%;background:linear-gradient(90deg,#3978e8,#74adff);border-radius:10px}.hide{display:none!important}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.main{padding:24px}.cols{grid-template-columns:1fr}}
+@media(max-width:760px){.app{display:block}.sidebar{position:fixed;z-index:8;right:0;top:0;transform:translateX(105%);transition:.25s;width:270px;height:100vh}.sidebar.open{transform:none}.mobile-toggle{display:inline-grid}.main{padding:18px}.topbar{align-items:flex-start}.page-title{font-size:20px}.top-actions .hide-mobile{display:none}.hero{padding:22px}.stats{gap:10px}.stat{padding:14px}.stat strong{font-size:22px}.info-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.search{width:100%}.toolbar,.tools{width:100%}.toolbar>.tools{justify-content:flex-start}.panel{padding:16px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.hero h2{font-size:19px}.hero-foot{align-items:flex-start;flex-direction:column}}
+</style></head>
 <body>
-<div class="layout">
-<aside class="sidebar">
-<div class="brand">AKADEMIK <span>CLOUD</span></div>
-<button class="menu active" onclick="showPage('dashboard',this)">Dashboard</button>
-<button class="menu" onclick="showPage('mahasiswa',this)">Data Mahasiswa</button>
-<button class="menu" onclick="showPage('akademik',this)">Informasi Akademik</button>
-<button class="menu" onclick="showPage('profil',this)">Tentang Aplikasi</button>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><span>AKADEMIK <span>CLOUD</span></span><div class="brand-mark">AC</div></div>
+<div class="nav-label">MENU UTAMA</div>
+<button class="menu active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+<button class="menu" data-page="mahasiswa"><span class="ico">♙</span>Data Mahasiswa</button>
+<button class="menu" data-page="akademik"><span class="ico">▤</span>Informasi Akademik</button>
+<button class="menu" data-page="nilai"><span class="ico">★</span>Nilai Akademik</button>
+<div class="nav-label">MANAJEMEN</div>
+<button class="menu" data-page="prodi"><span class="ico">⌂</span>Program Studi & Dosen</button>
+<button class="menu" data-page="pengguna"><span class="ico">♧</span>Manajemen Pengguna</button>
+<button class="menu" data-page="laporan"><span class="ico">▥</span>Laporan</button>
+<div class="nav-label">SISTEM</div>
+<button class="menu" data-page="tentang"><span class="ico">ⓘ</span>Tentang Aplikasi</button>
+<button class="menu" data-page="pengaturan"><span class="ico">⚙</span>Pengaturan</button>
+<div class="side-bottom">AKADEMIK CLOUD · DEMO PROJECT<br>Cloud-hosted web application<br><span style="color:#7fe0b8">●</span> Antarmuka aktif</div>
 </aside>
-<main>
-<header><h1 id="heading">Dashboard</h1><div class="profile">Portal Akademik Mahasiswa</div></header>
-<section id="dashboard" class="page active">
-<div class="welcome"><h2>Selamat Datang!</h2><p>Sistem Informasi Akademik Mahasiswa Berbasis Cloud Computing.</p></div>
-<div class="cards">
-<div class="card"><p>Total Mahasiswa Contoh</p><h2>120</h2></div>
-<div class="card"><p>Program Studi</p><h2>1</h2></div>
-<div class="card"><p>Status Sistem</p><h2>Online</h2></div>
+<main class="main">
+<header class="topbar">
+<div class="top-left"><button class="icon-btn mobile-toggle" id="toggleNav">☰</button><div><h1 class="page-title" id="pageTitle">Dashboard</h1><div class="subtitle" id="pageSub">Ringkasan aktivitas dan informasi akademik</div></div></div>
+<div class="top-actions"><button class="icon-btn hide-mobile" onclick="showToast('Tidak ada notifikasi baru')">♧ Notifikasi</button><button class="icon-btn hide-mobile" onclick="showToast('Mode demo administrator')">Administrator</button><div class="avatar">AD</div></div>
+</header>
+<section class="page active" id="dashboard">
+<div class="hero"><h2>Selamat Datang di Akademik Cloud</h2><p>Platform informasi akademik terintegrasi untuk mengelola data mahasiswa, aktivitas perkuliahan, dan informasi kampus dalam satu dashboard.</p><div class="hero-foot"><span class="hero-date" id="todayText"></span><button class="btn" onclick="navigate('mahasiswa')">Kelola Data Mahasiswa ←</button></div></div>
+<div class="grid stats">
+<div class="stat"><div class="stat-top"><span>Total Mahasiswa</span><span class="stat-icon">♙</span></div><strong id="statStudents">120</strong><span class="trend">● Data contoh tersimpan di browser</span></div>
+<div class="stat"><div class="stat-top"><span>Program Studi</span><span class="stat-icon">⌂</span></div><strong>1</strong><span class="trend">● Informatika</span></div>
+<div class="stat"><div class="stat-top"><span>Mata Kuliah</span><span class="stat-icon">▤</span></div><strong>8</strong><span class="trend">● Semester berjalan</span></div>
+<div class="stat"><div class="stat-top"><span>Status Aplikasi</span><span class="stat-icon">◉</span></div><strong style="font-size:22px;color:var(--green)">Online</strong><span class="trend">● Halaman berhasil dimuat</span></div>
 </div>
-<div class="panel"><h2>Informasi Sistem</h2><p class="info">Aplikasi ini merupakan demonstrasi penerapan Cloud Computing menggunakan Microsoft Azure Static Web Apps. Website dipublikasikan melalui layanan cloud dan dapat diakses menggunakan internet.</p></div>
-</section>
-<section id="mahasiswa" class="page">
-<div class="panel"><h2>Data Mahasiswa Contoh</h2>
-<input id="search" placeholder="Cari nama atau NIM..." oninput="filterData()">
-<table><thead><tr><th>NIM</th><th>Nama</th><th>Program Studi</th></tr></thead>
-<tbody id="studentData">
-<tr><td>202601001</td><td>Andi Saputra</td><td>Informatika</td></tr>
-<tr><td>202601002</td><td>Budi Santoso</td><td>Informatika</td></tr>
-<tr><td>202601003</td><td>Citra Amelia</td><td>Informatika</td></tr>
-<tr><td>202601004</td><td>Dimas Pratama</td><td>Informatika</td></tr>
-</tbody></table></div>
-</section>
-<section id="akademik" class="page"><div class="panel"><h2>Informasi Akademik</h2><p class="info">Program Studi: Informatika<br>Fakultas: Teknik<br>Universitas: Universitas Sarjanawiyata Tamansiswa<br>Mata Kuliah: Cloud Computing<br>Tahun Akademik: 2026/2027</p></div></section>
-<section id="profil" class="page"><div class="panel"><h2>Tentang Aplikasi</h2><p class="info">Akademik Cloud adalah aplikasi demonstrasi sistem informasi akademik yang dibangun menggunakan HTML, CSS, dan JavaScript. Aplikasi ini di-deploy menggunakan Microsoft Azure Static Web Apps. Tujuan implementasi adalah memahami proses publikasi aplikasi melalui infrastruktur cloud computing.</p></div></section>
-</main>
+<div class="grid cols">
+<div class="panel"><div class="panel-head"><div><h3>Ringkasan Mahasiswa</h3><div class="panel-sub">Komposisi data contoh berdasarkan angkatan</div></div><span class="tag">Statistik</span></div><canvas id="studentChart" height="115"></canvas></div>
+<div class="panel"><div class="panel-head"><div><h3>Akses Cepat</h3><div class="panel-sub">Navigasi fitur utama aplikasi</div></div></div><div class="quick-grid"><button class="quick" onclick="navigate('mahasiswa')"><span>♙</span>Data Mahasiswa</button><button class="quick" onclick="navigate('nilai')"><span>★</span>Nilai Akademik</button><button class="quick" onclick="navigate('akademik')"><span>▤</span>Kalender Akademik</button><button class="quick" onclick="navigate('laporan')"><span>▥</span>Laporan Data</button></div></div>
 </div>
+<div class="grid cols">
+<div class="panel"><div class="panel-head"><div><h3>Mahasiswa Terbaru</h3><div class="panel-sub">Contoh data pada sistem</div></div><button class="btn small" onclick="navigate('mahasiswa')">Lihat semua ←</button></div><div class="table-wrap"><table><thead><tr><th>NIM</th><th>Nama Mahasiswa</th><th>Program Studi</th><th>Status</th></tr></thead><tbody id="recentStudents"></tbody></table></div></div>
+<div class="panel"><div class="panel-head"><div><h3>Aktivitas Sistem</h3><div class="panel-sub">Aktivitas pada sesi ini</div></div><span class="tag green">Aktif</span></div><div class="activity"><div class="activity-icon">☁</div><div><b>Aplikasi berhasil dimuat</b><small>Halaman dashboard siap digunakan</small></div></div><div class="activity"><div class="activity-icon">▤</div><div><b>Modul akademik tersedia</b><small>Menu informasi akademik dapat dibuka</small></div></div><div class="activity"><div class="activity-icon">♙</div><div><b>Data contoh tersedia</b><small>Data mahasiswa dapat dikelola pada browser ini</small></div></div></div>
+</div>
+</section>
+<section class="page" id="mahasiswa">
+<div class="panel"><div class="panel-head"><div><h3>Direktori Mahasiswa</h3><div class="panel-sub">Kelola data identitas mahasiswa contoh</div></div><span class="tag" id="studentCount">0 Data</span></div>
+<div class="toolbar"><div class="tools"><input class="field search" id="studentSearch" placeholder="Cari nama, NIM, atau prodi..." oninput="renderStudents()"><select id="statusFilter" onchange="renderStudents()"><option value="">Semua Status</option><option>Aktif</option><option>Cuti</option><option>Lulus</option></select></div><button class="btn primary" onclick="openStudentModal()">＋ Tambah Mahasiswa</button></div>
+<div class="table-wrap"><table><thead><tr><th>NIM</th><th>Nama Mahasiswa</th><th>Program Studi</th><th>Angkatan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="studentRows"></tbody></table></div><div class="panel-sub" style="margin-top:12px">Catatan: perubahan data disimpan pada penyimpanan lokal browser (localStorage), bukan database cloud.</div>
+</div></section>
+<section class="page" id="akademik">
+<div class="grid info-grid">
+<div class="panel info-tile"><span class="stat-icon">▦</span><b>Kalender Akademik</b><p>Informasi agenda akademik, periode perkuliahan, dan jadwal kegiatan kampus.</p><span class="tag">2026/2027</span></div>
+<div class="panel info-tile"><span class="stat-icon">▤</span><b>Perkuliahan</b><p>Ringkasan jadwal perkuliahan dan mata kuliah pada semester berjalan.</p><span class="tag green">Semester Ganjil</span></div>
+<div class="panel info-tile"><span class="stat-icon">✉</span><b>Pengumuman</b><p>Informasi akademik yang perlu diperhatikan oleh mahasiswa.</p><span class="tag amber">Informasi</span></div>
+</div>
+<div class="grid cols"><div class="panel"><div class="panel-head"><div><h3>Agenda Akademik</h3><div class="panel-sub">Contoh jadwal tahun akademik 2026/2027</div></div></div><div class="calendar-list">
+<div class="event"><div><b>Awal Perkuliahan Semester Ganjil</b><small>Periode kegiatan akademik</small></div><div class="event-date">SEP<br>2026</div></div>
+<div class="event"><div><b>Periode Pengisian KRS</b><small>Pengisian rencana studi mahasiswa</small></div><div class="event-date">SEP<br>2026</div></div>
+<div class="event"><div><b>Ujian Tengah Semester</b><small>Jadwal mengikuti kalender resmi kampus</small></div><div class="event-date">NOV<br>2026</div></div>
+<div class="event"><div><b>Ujian Akhir Semester</b><small>Jadwal mengikuti kalender resmi kampus</small></div><div class="event-date">JAN<br>2027</div></div></div></div>
+<div class="panel"><div class="panel-head"><div><h3>Daftar Mata Kuliah</h3><div class="panel-sub">Data mata kuliah contoh</div></div></div><div class="activity"><div class="activity-icon">☁</div><div><b>Cloud Computing</b><small>3 SKS · Informatika</small></div></div><div class="activity"><div class="activity-icon">⌘</div><div><b>Pemrograman Web</b><small>3 SKS · Informatika</small></div></div><div class="activity"><div class="activity-icon">▣</div><div><b>Basis Data</b><small>3 SKS · Informatika</small></div></div><div class="activity"><div class="activity-icon">▧</div><div><b>Rekayasa Perangkat Lunak</b><small>3 SKS · Informatika</small></div></div></div></div>
+</section>
+<section class="page" id="nilai"><div class="panel"><div class="panel-head"><div><h3>Ringkasan Nilai Akademik</h3><div class="panel-sub">Contoh data nilai untuk demonstrasi antarmuka</div></div><span class="tag amber">Data simulasi</span></div><div class="notice">Nilai di bawah merupakan data demonstrasi, bukan data akademik resmi mahasiswa.</div><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Nilai Huruf</th><th>Bobot</th><th>Status</th></tr></thead><tbody><tr><td>IF601</td><td>Cloud Computing</td><td>3</td><td>A</td><td>4.00</td><td><span class="tag green">Lulus</span></td></tr><tr><td>IF602</td><td>Pemrograman Web</td><td>3</td><td>A-</td><td>3.75</td><td><span class="tag green">Lulus</span></td></tr><tr><td>IF603</td><td>Basis Data</td><td>3</td><td>B+</td><td>3.50</td><td><span class="tag green">Lulus</span></td></tr><tr><td>IF604</td><td>Rekayasa Perangkat Lunak</td><td>3</td><td>A</td><td>4.00</td><td><span class="tag green">Lulus</span></td></tr></tbody></table></div></div><div class="grid stats"><div class="stat"><div class="stat-top">IP Semester</div><strong>3.81</strong><span class="trend">Data simulasi</span></div><div class="stat"><div class="stat-top">Total SKS</div><strong>12</strong><span class="trend">Contoh semester</span></div><div class="stat"><div class="stat-top">Mata Kuliah</div><strong>4</strong><span class="trend">Terdaftar</span></div><div class="stat"><div class="stat-top">Status</div><strong style="font-size:20px;color:var(--green)">Baik</strong><span class="trend">Data simulasi</span></div></div></section>
+<section class="page" id="prodi"><div class="grid cols"><div class="panel"><div class="panel-head"><div><h3>Program Studi</h3><div class="panel-sub">Informasi program studi contoh</div></div></div><div class="info-tile"><span class="tag">S1</span><b>Informatika</b><p>Fakultas Teknik<br>Universitas Sarjanawiyata Tamansiswa<br>Jenjang: Sarjana<br>Gelar: S.Kom.</p></div></div><div class="panel"><div class="panel-head"><div><h3>Informasi Dosen</h3><div class="panel-sub">Struktur data contoh</div></div></div><div class="activity"><div class="mini-avatar">DS</div><div><b>Dosen Pengampu</b><small>Data dosen belum dihubungkan dengan database</small></div></div><div class="notice">Lengkapi daftar dosen berdasarkan data resmi program studi sebelum aplikasi digunakan secara operasional.</div></div></div></section>
+<section class="page" id="pengguna"><div class="panel"><div class="panel-head"><div><h3>Manajemen Pengguna</h3><div class="panel-sub">Gambaran peran pengguna aplikasi</div></div><span class="tag amber">Belum ada autentikasi</span></div><div class="table-wrap"><table><thead><tr><th>Peran</th><th>Hak Akses yang Direncanakan</th><th>Status Implementasi</th></tr></thead><tbody><tr><td>Administrator</td><td>Mengelola data mahasiswa, informasi, dan laporan</td><td><span class="tag amber">Konsep UI</span></td></tr><tr><td>Mahasiswa</td><td>Melihat profil, jadwal, dan nilai akademik</td><td><span class="tag amber">Konsep UI</span></td></tr><tr><td>Dosen</td><td>Melihat kelas dan mengelola nilai</td><td><span class="tag amber">Konsep UI</span></td></tr></tbody></table></div><div class="notice" style="margin-top:14px">Login, pengelolaan sesi, dan pembatasan hak akses belum diterapkan. Jangan gunakan menu ini sebagai sistem keamanan sungguhan.</div></div></section>
+<section class="page" id="laporan"><div class="panel"><div class="panel-head"><div><h3>Pusat Laporan</h3><div class="panel-sub">Unduh ringkasan data demonstrasi</div></div></div><div class="grid info-grid"><div class="info-tile"><span class="stat-icon">♙</span><b>Laporan Mahasiswa</b><p>Ekspor daftar mahasiswa yang tersimpan di browser menjadi file CSV.</p><button class="btn primary" style="margin-top:14px" onclick="exportStudents()">Unduh CSV ←</button></div><div class="info-tile"><span class="stat-icon">▤</span><b>Ringkasan Akademik</b><p>Informasi mata kuliah dan agenda akademik contoh.</p><button class="btn" style="margin-top:14px" onclick="window.print()">Cetak halaman ←</button></div><div class="info-tile"><span class="stat-icon">☁</span><b>Status Deployment</b><p>Website berjalan pada URL Cloudflare Workers.</p><span class="tag green">URL dapat diakses</span></div></div></div></section>
+<section class="page" id="tentang"><div class="hero"><h2>Akademik Cloud</h2><p>Sistem Informasi Akademik Mahasiswa — demonstrasi antarmuka berbasis web.</p></div><div class="panel"><h3>Deskripsi Aplikasi</h3><p class="info" style="margin-top:12px">Akademik Cloud merupakan prototipe antarmuka sistem informasi akademik untuk mendemonstrasikan publikasi aplikasi web melalui layanan cloud. Aplikasi menyediakan modul dashboard, direktori mahasiswa, informasi akademik, nilai simulasi, program studi, pengguna, dan laporan.</p></div><div class="grid info-grid"><div class="panel info-tile"><b>Frontend</b><p>HTML5, CSS3, dan JavaScript.</p></div><div class="panel info-tile"><b>Hosting</b><p>Cloudflare Workers deployment berdasarkan konfigurasi proyek saat ini.</p></div><div class="panel info-tile"><b>Penyimpanan</b><p>localStorage browser untuk data demo; belum menggunakan database cloud.</p></div></div><div class="notice">Catatan arsitektur: deployment yang terlihat pada alamat workers.dev menggunakan Cloudflare Workers. Ini berbeda dari Microsoft Azure Static Web Apps. Jika tugas mewajibkan Azure, layanan dan dokumentasi deployment perlu disesuaikan.</div></section>
+<section class="page" id="pengaturan"><div class="panel"><div class="panel-head"><div><h3>Pengaturan Aplikasi</h3><div class="panel-sub">Preferensi tampilan dan data demo</div></div></div><div class="event"><div><b>Identitas aplikasi</b><small>Akademik Cloud · Universitas Sarjanawiyata Tamansiswa</small></div><span class="tag green">Aktif</span></div><div class="event"><div><b>Mode tampilan</b><small>Layout rata kanan dengan area konten penuh</small></div><span class="tag">RTL alignment</span></div><div class="event"><div><b>Reset data demo</b><small>Mengembalikan daftar mahasiswa ke data awal.</small></div><button class="btn danger small" onclick="resetStudents()">Reset Data</button></div></div></section>
+<div class="footer">AKADEMIK CLOUD · DEMONSTRASI SISTEM INFORMASI AKADEMIK · 2026/2027</div>
+</main></div>
+<div class="modal-backdrop" id="studentModal"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Tambah Mahasiswa</h3><button class="icon-btn" onclick="closeStudentModal()">✕</button></div><form id="studentForm"><input type="hidden" id="editIndex"><div class="form-grid"><div class="form-group"><label>NIM</label><input class="field" id="nim" required placeholder="Contoh: 202601005"></div><div class="form-group"><label>Nama Lengkap</label><input class="field" id="nama" required placeholder="Nama mahasiswa"></div><div class="form-group"><label>Program Studi</label><select id="prodiInput" class="field"><option>Informatika</option><option>Sistem Informasi</option><option>Teknik Industri</option></select></div><div class="form-group"><label>Angkatan</label><input class="field" id="angkatan" type="number" min="2000" max="2100" value="2026" required></div><div class="form-group full"><label>Status Akademik</label><select id="statusInput" class="field"><option>Aktif</option><option>Cuti</option><option>Lulus</option></select></div></div><div class="form-actions"><button class="btn primary" type="submit">Simpan Data</button><button class="btn" type="button" onclick="closeStudentModal()">Batal</button></div></form></div></div>
+<div class="toast" id="toast"></div>
 <script>
-function showPage(id,button){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.menu').forEach(m=>m.classList.remove('active'));
-button.classList.add('active');
-document.getElementById('heading').textContent=button.textContent;
-}
-function filterData(){
-let keyword=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('#studentData tr').forEach(row=>{
-row.style.display=row.textContent.toLowerCase().includes(keyword)?'':'none';
-});
-}
-</script>
-</body>
-</html>
+const initialStudents=[
+{nim:'202601001',nama:'Andi Saputra',prodi:'Informatika',angkatan:'2026',status:'Aktif'},
+{nim:'202601002',nama:'Budi Santoso',prodi:'Informatika',angkatan:'2026',status:'Aktif'},
+{nim:'202601003',nama:'Citra Amelia',prodi:'Informatika',angkatan:'2026',status:'Aktif'},
+{nim:'202501004',nama:'Dimas Pratama',prodi:'Informatika',angkatan:'2025',status:'Aktif'},
+{nim:'202501005',nama:'Nadia Putri',prodi:'Informatika',angkatan:'2025',status:'Aktif'},
+{nim:'202401006',nama:'Rizky Maulana',prodi:'Informatika',angkatan:'2024',status:'Cuti'}
+];
+let students;try{students=JSON.parse(localStorage.getItem('akademikCloudStudents'))||initialStudents.slice()}catch(e){students=initialStudents.slice()}
+const titles={dashboard:['Dashboard','Ringkasan aktivitas dan informasi akademik'],mahasiswa:['Data Mahasiswa','Direktori dan pengelolaan data mahasiswa'],akademik:['Informasi Akademik','Kalender, perkuliahan, dan pengumuman'],nilai:['Nilai Akademik','Ringkasan hasil studi mahasiswa'],prodi:['Program Studi & Dosen','Informasi unit akademik'],pengguna:['Manajemen Pengguna','Peran dan hak akses aplikasi'],laporan:['Laporan','Ekspor dan ringkasan informasi'],tentang:['Tentang Aplikasi','Informasi sistem dan arsitektur'],pengaturan:['Pengaturan','Preferensi aplikasi dan data demo']};
+function save(){localStorage.setItem('akademikCloudStudents',JSON.stringify(students))}
+function navigate(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.menu').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];document.getElementById('sidebar').classList.remove('open');if(id==='mahasiswa')renderStudents();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.menu').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+document.getElementById('toggleNav').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+function renderStudents(){let q=(document.getElementById('studentSearch')?.value||'').toLowerCase(),st=document.getElementById('statusFilter')?.value||'';let rows=students.map((s,i)=>({...s,i})).filter(s=>(s.nim+s.nama+s.prodi).toLowerCase().includes(q)&&(!st||s.status===st));document.getElementById('studentRows').innerHTML=rows.length?rows.map(s=>`<tr><td>${esc(s.nim)}</td><td><div class="person"><span class="mini-avatar">${esc(s.nama.split(' ').map(x=>x[0]).slice(0,2).join(''))}</span>${esc(s.nama)}</div></td><td>${esc(s.prodi)}</td><td>${esc(s.angkatan)}</td><td><span class="tag ${s.status==='Aktif'?'green':s.status==='Cuti'?'amber':'blue'}">${esc(s.status)}</span></td><td><div class="actions"><button class="btn small" onclick="editStudent(${s.i})">Edit</button><button class="btn small danger" onclick="deleteStudent(${s.i})">Hapus</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Data mahasiswa tidak ditemukan.</td></tr>';document.getElementById('studentCount').textContent=rows.length+' Data'}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDashboard(){document.getElementById('statStudents').textContent=students.length;document.getElementById('recentStudents').innerHTML=students.slice(0,4).map(s=>`<tr><td>${esc(s.nim)}</td><td>${esc(s.nama)}</td><td>${esc(s.prodi)}</td><td><span class="tag green">${esc(s.status)}</span></td></tr>`).join('')}
+function openStudentModal(){document.getElementById('studentForm').reset();document.getElementById('editIndex').value='';document.getElementById('modalTitle').textContent='Tambah Mahasiswa';document.getElementById('studentModal').classList.add('show')}
+function closeStudentModal(){document.getElementById('studentModal').classList.remove('show')}
+function editStudent(i){let s=students[i];document.getElementById('editIndex').value=i;['nim','nama','angkatan'].forEach(k=>document.getElementById(k).value=s[k]);document.getElementById('prodiInput').value=s.prodi;document.getElementById('statusInput').value=s.status;document.getElementById('modalTitle').textContent='Edit Data Mahasiswa';document.getElementById('studentModal').classList.add('show')}
+document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();let i=document.getElementById('editIndex').value;let s={nim:nim.value.trim(),nama:nama.value.trim(),prodi:prodiInput.value,angkatan:angkatan.value,status:statusInput.value};if(students.some((x,j)=>x.nim===s.nim&&String(j)!==i)){showToast('NIM sudah terdaftar');return}if(i==='')students.unshift(s);else students[+i]=s;save();renderStudents();renderDashboard();closeStudentModal();showToast('Data mahasiswa berhasil disimpan di browser')});
+function deleteStudent(i){if(confirm('Hapus data '+students[i].nama+'?')){students.splice(i,1);save();renderStudents();renderDashboard();showToast('Data berhasil dihapus')}}
+function resetStudents(){if(confirm('Kembalikan data mahasiswa ke data contoh awal?')){students=initialStudents.slice();save();renderStudents();renderDashboard();showToast('Data demo berhasil direset')}}
+function exportStudents(){let csv=['NIM,Nama,Program Studi,Angkatan,Status',...students.map(s=>[s.nim,s.nama,s.prodi,s.angkatan,s.status].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='laporan-mahasiswa-akademik-cloud.csv';a.click();URL.revokeObjectURL(a.href);showToast('File CSV berhasil dibuat')}
+let toastTimer;function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+document.getElementById('todayText').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+renderStudents();renderDashboard();
+if(window.Chart){new Chart(document.getElementById('studentChart'),{type:'bar',data:{labels:['2023','2024','2025','2026'],datasets:[{label:'Mahasiswa contoh',data:[24,28,32,36],backgroundColor:['#a9c9fa','#80adf0','#5b91e8','#3978e8'],borderRadius:7,maxBarThickness:42}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#edf1f7'},ticks:{precision:0}}}}})}
+</script></body></html>
